@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Famiglia Russo//Natale 2026//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Natale Famiglia Russo
+BEGIN:VEVENT
+UID:20261225-famiglia-russo-natale@natale.local
+DTSTAMP:20261201T201128Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:🎄 Natale – Famiglia Russo
+DESCRIPTION:• Outfit natalizio per tutti\n• Pranzo by Nonna\n• Foto
+  di famiglia\, canti di Natale\, poesie e tombolate alternative\n• Pom
+ eriggio con Babbo Natale\n• Cena con il buffet residuo
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Natale
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

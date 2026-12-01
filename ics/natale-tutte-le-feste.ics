@@ -1,0 +1,132 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Famiglia Russo//Natale 2026//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Natale Famiglia Russo
+BEGIN:VEVENT
+UID:20261207-famiglia-russo-natale@natale.local
+DTSTAMP:20261201T201128Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261208
+SUMMARY:🎄 Vigilia – Famiglia Russo
+DESCRIPTION:• Cena dalla nonna con spaghetti aglio e olio\n• Apertura
+  delle danze con i giochi della tradizione
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Vigilia
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261208-famiglia-russo-natale@natale.local
+DTSTAMP:20261201T201128Z
+DTSTART:20261208T123000
+DTEND:20261208T230000
+SUMMARY:🎄 Immacolata – Famiglia Russo
+DESCRIPTION:12:30 – Visita della città vecchia con il cicerone\n13:30 
+ – Pranzo alla “Locanda di San Giuseppe”\n• Passeggiata per le vi
+ e del centro tra le luminarie\n• Ritorno alla base per una partita a c
+ arte\n• Cena con aperitivo e stuzzichini
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Immacolata
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261219-famiglia-russo-natale@natale.local
+DTSTAMP:20261201T201128Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:🎄 Manu e Zia Rosa – Famiglia Russo
+DESCRIPTION:• Pizza per tutti
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Manu e Zia Rosa
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261224-famiglia-russo-natale@natale.local
+DTSTAMP:20261201T201128Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:🎄 Vigilia di Natale – Famiglia Russo
+DESCRIPTION:• Cena a buffet
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Vigilia di Natale
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261225-famiglia-russo-natale@natale.local
+DTSTAMP:20261201T201128Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:🎄 Natale – Famiglia Russo
+DESCRIPTION:• Outfit natalizio per tutti\n• Pranzo by Nonna\n• Foto
+  di famiglia\, canti di Natale\, poesie e tombolate alternative\n• Pom
+ eriggio con Babbo Natale\n• Cena con il buffet residuo
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Natale
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261226-famiglia-russo-natale@natale.local
+DTSTAMP:20261201T201128Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:🎄 Santo Stefano – Famiglia Russo
+DESCRIPTION:• Pranzo by Nonna con il brodo della tradizione\n• Cena: 
+ aperitivo e Ciobar
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Santo Stefano
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261228-famiglia-russo-natale@natale.local
+DTSTAMP:20261201T201128Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:🎄 Zio Tonio – Famiglia Russo
+DESCRIPTION:• Cena in cui ognuno porta qualcosa di buono che inizi con 
+ l’iniziale del proprio nome
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Zio Tonio
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261231-famiglia-russo-natale@natale.local
+DTSTAMP:20261201T201128Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:🎄 Vigilia di Capodanno – Famiglia Russo
+DESCRIPTION:• Il cenone by Nonna
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Vigilia di Capodanno
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270101-famiglia-russo-natale@natale.local
+DTSTAMP:20261201T201128Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:🎄 Capodanno – Famiglia Russo
+DESCRIPTION:• Pranzo fuori (da definire)\n• Cena con dolci e dolcetti
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Capodanno
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

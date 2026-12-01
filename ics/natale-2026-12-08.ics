@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Famiglia Russo//Natale 2026//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Natale Famiglia Russo
+BEGIN:VEVENT
+UID:20261208-famiglia-russo-natale@natale.local
+DTSTAMP:20261201T201128Z
+DTSTART:20261208T123000
+DTEND:20261208T230000
+SUMMARY:🎄 Immacolata – Famiglia Russo
+DESCRIPTION:12:30 – Visita della città vecchia con il cicerone\n13:30 
+ – Pranzo alla “Locanda di San Giuseppe”\n• Passeggiata per le vi
+ e del centro tra le luminarie\n• Ritorno alla base per una partita a c
+ arte\n• Cena con aperitivo e stuzzichini
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Immacolata
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
