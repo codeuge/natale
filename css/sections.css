@@ -7,20 +7,20 @@
   position: sticky; top: 0; z-index: 50;
   display: flex; align-items: center; gap: 2rem;
   padding: .7rem clamp(1rem, 4vw, 3rem);
-  background: rgba(250,246,239,.86);
-  backdrop-filter: blur(14px) saturate(1.3);
-  border-bottom: 1px solid rgba(207,168,98,.28);
+  background: var(--night);   /* scura e piena: Safari su iPhone colora le sue barre con questo colore */
+  border-bottom: 1px solid rgba(207,168,98,.3);
+  box-shadow: 0 10px 30px -18px rgba(0,0,0,.6);
 }
 .brand { flex: 0 0 auto; display: flex; align-items: center; gap: .65rem; text-decoration: none; }
 .brand .crest { width: 44px; height: 44px; }
 .brand .crest::before { content: ""; position: absolute; inset: 9px; border-radius: 50%; background: #fff8ea; }
 .brand-text { display: flex; flex-direction: column; line-height: 1; }
 .brand-text small {
-  font-size: .58rem; font-weight: 700; letter-spacing: .38em; text-transform: uppercase; color: #9a7430;
+  font-size: .58rem; font-weight: 700; letter-spacing: .38em; text-transform: uppercase; color: var(--gold);
 }
 .brand-text em {
   font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 1.45rem; letter-spacing: .01em;
-  color: var(--wine); margin-top: .15rem;
+  color: var(--gold-2); margin-top: .15rem;
 }
 .brand:hover .crest svg { animation-duration: 1.6s; }
 .days { display: flex; gap: .3rem; overflow-x: auto; scrollbar-width: none; margin-left: auto; }
@@ -28,16 +28,16 @@
 .days a {
   position: relative; flex: 0 0 auto;
   padding: .45rem .7rem; border-radius: 10px;
-  font-size: .8rem; font-weight: 600; color: var(--muted); text-decoration: none; white-space: nowrap;
+  font-size: .8rem; font-weight: 600; color: rgba(247,239,225,.6); text-decoration: none; white-space: nowrap;
   transition: color .3s, background .3s;
 }
-.days a b { font-family: var(--serif); font-weight: 500; font-size: 1rem; color: var(--ink); margin-right: .2rem; transition: color .3s; }
+.days a b { font-family: var(--serif); font-weight: 500; font-size: 1rem; color: var(--cream); margin-right: .2rem; transition: color .3s; }
 .days a::after {
   content: ""; position: absolute; left: .7rem; right: .7rem; bottom: .2rem; height: 1.5px;
   background: var(--gold); transform: scaleX(0); transition: transform .45s var(--ease);
 }
-.days a:hover, .days a.active { color: var(--wine); background: rgba(207,168,98,.1); }
-.days a:hover b, .days a.active b { color: var(--wine); }
+.days a:hover, .days a.active { color: var(--gold-2); background: rgba(207,168,98,.14); }
+.days a:hover b, .days a.active b { color: var(--gold-2); }
 .days a.active::after { transform: scaleX(1); }
 .days a.done { opacity: .5; }
 
