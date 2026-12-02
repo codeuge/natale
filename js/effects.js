@@ -2,14 +2,20 @@
 const rnd = (a, b) => a + Math.random() * (b - a);
 const GOLDS = ["#ecd5a0", "#cfa862", "#fff7e4", "#f2c98f"];
 
+// parallasse solo finché la hero è visibile, aggiornato una volta per frame
+const hero = document.getElementById("top");
+let syQueued = false;
 addEventListener("scroll", () => {
-  document.documentElement.style.setProperty("--sy", Math.min(scrollY, 1400));
+  if (syQueued || scrollY > innerHeight * 1.3) return;
+  syQueued = true;
+  requestAnimationFrame(() => { hero.style.setProperty("--sy", Math.round(scrollY)); syQueued = false; });
 }, { passive: true });
+const touch = matchMedia("(pointer: coarse)").matches;
 
 // ----- Stelle -----
 (() => {
   let h = "";
-  const n = innerWidth < 640 ? 70 : 150;
+  const n = innerWidth < 640 ? 45 : 130;
   for (let i = 0; i < n; i++) {
     h += `<i style="left:${rnd(0, 100).toFixed(2)}%;top:${rnd(0, 100).toFixed(2)}%;--s:${rnd(1, 2.4).toFixed(1)}px;--t:${rnd(2.5, 6).toFixed(1)}s;--d:${rnd(-6, 0).toFixed(1)}s;opacity:${rnd(.4, 1).toFixed(2)}"></i>`;
   }
@@ -71,14 +77,18 @@ function buildGarland(el) {
 const garlands = [document.getElementById("garland"), document.getElementById("garland2")];
 garlands.forEach(buildGarland);
 let gT;
-addEventListener("resize", () => { clearTimeout(gT); gT = setTimeout(() => garlands.forEach(buildGarland), 200); });
+let gW = innerWidth;
+addEventListener("resize", () => {
+  if (innerWidth === gW) return;            // ignora i cambi d'altezza della barra di Safari
+  clearTimeout(gT); gT = setTimeout(() => { gW = innerWidth; garlands.forEach(buildGarland); }, 200);
+});
 
 // ----- Neve (con profondità) e scintille -----
 const cv = document.getElementById("snow"), ctx = cv.getContext("2d");
 const cv2 = document.getElementById("sparks"), ctx2 = cv2.getContext("2d");
 let W = 0, H = 0, flakes = [], parts = [], blizzard = false, wind = 0, windT = 0;
 // intensità 0 = neve leggera, 1 = bufera; "level" la insegue lentamente → tutto cambia in dissolvenza
-let level = 0;
+let level = 0, sparksDirty = false;
 
 const sprite = document.createElement("canvas");
 sprite.width = sprite.height = 64;
@@ -98,7 +108,7 @@ function flake(f, scatter) {
     a: bokeh ? 0.18 : 0.45 + z * 0.5, ph: rnd(0, 6.28), sw: rnd(0.3, 0.9),
   });
 }
-const baseCount = () => Math.round(Math.min(240, Math.max(80, W * H / 8000)));
+const baseCount = () => Math.round(touch ? Math.min(90, Math.max(55, W * H / 6000)) : Math.min(220, Math.max(80, W * H / 8000)));
 // Aggiunge o toglie fiocchi poco per volta: i nuovi compaiono in dissolvenza, i vecchi svaniscono.
 function balance(dt) {
   const want = Math.round(baseCount() * (1 + 1.4 * level));
@@ -114,14 +124,17 @@ function balance(dt) {
     for (let i = flakes.length - 1; i >= 0 && k > 0; i--) if (flakes[i].dir >= 0) { flakes[i].dir = -1; k--; }
   }
 }
-function sync() {   // riempimento iniziale (già visibile)
+function sync() {   // riempimento iniziale: i fiocchi compaiono in dissolvenza
   const n = baseCount();
-  while (flakes.length < n) { const f = flake(null, true); f.o = 1; f.dir = 0; flakes.push(f); }
+  while (flakes.length < n) { const f = flake(null, true); f.o = 0; f.dir = 1; flakes.push(f); }
 }
 function resize() {
-  const dpr = Math.min(2, devicePixelRatio || 1);
-  W = innerWidth; H = innerHeight;
-  for (const [c, x] of [[cv, ctx], [cv2, ctx2]]) { c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  // su iPhone la barra di Safari cambia l'altezza mentre scorri: non ricreare i canvas per questo
+  const nw = innerWidth, nh = Math.max(innerHeight, screen.height || 0);
+  if (W && nw === W && nh <= H) return;
+  const dpr = Math.min(touch ? 1.5 : 2, devicePixelRatio || 1);
+  W = nw; H = touch ? nh : innerHeight;
+  for (const [c, x] of [[cv, ctx], [cv2, ctx2]]) { c.width = W * dpr; c.height = H * dpr; c.style.height = H + "px"; x.setTransform(dpr, 0, 0, dpr, 0, 0); }
   sync();
 }
 function star(c, r) {
@@ -142,7 +155,8 @@ function sparkle(x, y) {
 let last = performance.now();
 function frame(now) {
   const dt = Math.min(2.5, (now - last) / 16.67); last = now;
-  ctx.clearRect(0, 0, W, H); ctx2.clearRect(0, 0, W, H);
+  ctx.clearRect(0, 0, W, H);
+  if (parts.length || sparksDirty) { ctx2.clearRect(0, 0, W, H); sparksDirty = parts.length > 0; }
   level += ((blizzard ? 1 : 0) - level) * 0.012 * dt;      // transizione morbida (~3-4 s)
   balance(dt);
   wind += (windT + 2.2 * level - wind) * 0.02;
@@ -182,8 +196,11 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 resize();
-addEventListener("resize", resize);
-requestAnimationFrame(frame);
+let rT;
+addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(resize, 150); });
+// la neve parte quando la pagina è già disegnata, così l'apertura resta fluida
+const startSnow = () => setTimeout(() => { last = performance.now(); requestAnimationFrame(frame); }, 350);
+if (document.readyState === "complete") startSnow(); else addEventListener("load", startSnow, { once: true });
 
 let lx = 0, ly = 0, lt = 0;
 addEventListener("pointermove", e => {
